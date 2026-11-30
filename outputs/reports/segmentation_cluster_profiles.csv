@@ -1,0 +1,6 @@
+cluster,customers,recency_mean,recency_median,frequency_mean,frequency_median,monetary_mean,monetary_median,avg_order_value_mean,tenure_days_median,distinct_products_mean,revenue,share,revenue_share,share_active_90d,share_single_order,share_inactive_75,segment,rationale
+0,923,41.25,17.0,22.76,16.0,13227.93,6336.04,642.09,649.0,229.33,12209376.99,0.16,0.7,0.89,0.0,0.01,High-Value Loyal Customers,"recent (mean 41 days since last order), frequent (mean 22.8 orders, top decile) and high spend (mean £13,228, above the 75th percentile)"
+2,1671,63.33,41.0,5.68,5.0,1935.14,1625.97,387.87,446.0,96.29,3233611.22,0.28,0.19,0.75,0.0,0.0,Regular Customers,"recent (mean 63 days) with above-median frequency (5.7 orders) and spend (£1,935)"
+1,844,396.96,392.0,3.34,3.0,1303.65,926.86,492.33,169.0,56.69,1100280.64,0.14,0.06,0.0,0.09,0.57,At-Risk Customers,"inactive for 397 days on average, but historically above-median activity (mean 3.3 orders, mean £1,304)"
+3,1349,98.21,65.0,1.74,2.0,417.24,364.83,272.74,9.0,30.13,562863.25,0.23,0.03,0.6,0.47,0.0,Occasional Customers,recent (mean 98 days) but below-median frequency (1.7 order(s)) and spend (£417)
+4,1091,518.92,511.0,1.19,1.0,246.26,217.73,219.86,0.0,19.12,268672.15,0.19,0.02,0.0,0.83,0.89,Lost / Dormant Customers,inactive for 519 days on average with below-median frequency (1.2) and spend (£246)

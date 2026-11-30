@@ -1,0 +1,218 @@
+{
+  "created_at_utc": "2026-11-30T07:05:43+00:00",
+  "reference_date": "2011-12-09",
+  "n_customers": 5878,
+  "features": [
+    "recency_days",
+    "frequency",
+    "monetary"
+  ],
+  "chosen_k": 5,
+  "selection": {
+    "elbow_k": 6,
+    "tested_k": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "candidate_window": [
+      5,
+      7
+    ],
+    "candidates": [
+      {
+        "k": 5,
+        "silhouette": 0.368316576512291,
+        "smallest_share": 0.1435862538278326
+      },
+      {
+        "k": 6,
+        "silhouette": 0.3493660482577994,
+        "smallest_share": 0.08591357604627424
+      },
+      {
+        "k": 7,
+        "silhouette": 0.33644106839653126,
+        "smallest_share": 0.0757060224566179
+      }
+    ],
+    "chosen_k": 5,
+    "chosen_silhouette": 0.368316576512291,
+    "rule": "at least 4 segments; elbow of inertia (k>=3); then the highest silhouette in the elbow neighbourhood (k=5-7) with every cluster holding at least 5% of customers"
+  },
+  "k_table": [
+    {
+      "k": 2,
+      "inertia": 8756.502645971419,
+      "silhouette": 0.42081944048415415,
+      "smallest_cluster": 2703,
+      "smallest_share": 0.4598502892140184
+    },
+    {
+      "k": 3,
+      "inertia": 5597.493983929416,
+      "silhouette": 0.401792869127078,
+      "smallest_cluster": 1717,
+      "smallest_share": 0.2921061585573324
+    },
+    {
+      "k": 4,
+      "inertia": 4346.972848133636,
+      "silhouette": 0.3624332507308502,
+      "smallest_cluster": 965,
+      "smallest_share": 0.16417148690030622
+    },
+    {
+      "k": 5,
+      "inertia": 3498.749675944214,
+      "silhouette": 0.368316576512291,
+      "smallest_cluster": 844,
+      "smallest_share": 0.1435862538278326
+    },
+    {
+      "k": 6,
+      "inertia": 2953.0102181779334,
+      "silhouette": 0.3493660482577994,
+      "smallest_cluster": 505,
+      "smallest_share": 0.08591357604627424
+    },
+    {
+      "k": 7,
+      "inertia": 2611.1903968611505,
+      "silhouette": 0.33644106839653126,
+      "smallest_cluster": 445,
+      "smallest_share": 0.0757060224566179
+    },
+    {
+      "k": 8,
+      "inertia": 2360.6211981846395,
+      "silhouette": 0.31749750174626706,
+      "smallest_cluster": 288,
+      "smallest_share": 0.04899625723035046
+    },
+    {
+      "k": 9,
+      "inertia": 2177.3742991934428,
+      "silhouette": 0.31104316933337134,
+      "smallest_cluster": 288,
+      "smallest_share": 0.04899625723035046
+    },
+    {
+      "k": 10,
+      "inertia": 2035.427377919958,
+      "silhouette": 0.31508580223954574,
+      "smallest_cluster": 287,
+      "smallest_share": 0.04882613133718952
+    }
+  ],
+  "silhouette": 0.368316576512291,
+  "inertia": 3498.749675944214,
+  "training": {
+    "algorithm": "KMeans",
+    "n_init": 25,
+    "random_state": 42,
+    "scaled_features": 3
+  },
+  "preprocessing": {
+    "recency": "standardised on the raw day count",
+    "frequency_monetary": "log1p -> winsorise 0.5-99.5% -> standardise",
+    "n_winsorised_values": 90,
+    "winsor_bounds_log": {
+      "frequency": {
+        "lower": 0.6931471805599453,
+        "upper": 4.237335040353151
+      },
+      "monetary": {
+        "lower": 3.4573979187816772,
+        "upper": 10.916720171210637
+      }
+    },
+    "winsor_bounds_raw": {
+      "frequency": {
+        "lower": 1.0,
+        "upper": 68.22312896326024
+      },
+      "monetary": {
+        "lower": 30.734293777905798,
+        "upper": 55088.81714248351
+      }
+    }
+  },
+  "reference_quantiles": {
+    "recency_active": 95.0,
+    "recency_cold": 379.0,
+    "frequency_median": 3.0,
+    "frequency_high": 13.0,
+    "monetary_median": 867.74,
+    "monetary_high": 2248.305
+  },
+  "segments": [
+    {
+      "cluster": 0,
+      "segment": "High-Value Loyal Customers",
+      "rationale": "recent (mean 41 days since last order), frequent (mean 22.8 orders, top decile) and high spend (mean \u00a313,228, above the 75th percentile)",
+      "customers": 923,
+      "share": 0.16,
+      "revenue_share": 0.7,
+      "recency_mean": 41.25,
+      "frequency_mean": 22.76,
+      "monetary_mean": 13227.93
+    },
+    {
+      "cluster": 2,
+      "segment": "Regular Customers",
+      "rationale": "recent (mean 63 days) with above-median frequency (5.7 orders) and spend (\u00a31,935)",
+      "customers": 1671,
+      "share": 0.28,
+      "revenue_share": 0.19,
+      "recency_mean": 63.33,
+      "frequency_mean": 5.68,
+      "monetary_mean": 1935.14
+    },
+    {
+      "cluster": 1,
+      "segment": "At-Risk Customers",
+      "rationale": "inactive for 397 days on average, but historically above-median activity (mean 3.3 orders, mean \u00a31,304)",
+      "customers": 844,
+      "share": 0.14,
+      "revenue_share": 0.06,
+      "recency_mean": 396.96,
+      "frequency_mean": 3.34,
+      "monetary_mean": 1303.65
+    },
+    {
+      "cluster": 3,
+      "segment": "Occasional Customers",
+      "rationale": "recent (mean 98 days) but below-median frequency (1.7 order(s)) and spend (\u00a3417)",
+      "customers": 1349,
+      "share": 0.23,
+      "revenue_share": 0.03,
+      "recency_mean": 98.21,
+      "frequency_mean": 1.74,
+      "monetary_mean": 417.24
+    },
+    {
+      "cluster": 4,
+      "segment": "Lost / Dormant Customers",
+      "rationale": "inactive for 519 days on average with below-median frequency (1.2) and spend (\u00a3246)",
+      "customers": 1091,
+      "share": 0.19,
+      "revenue_share": 0.02,
+      "recency_mean": 518.92,
+      "frequency_mean": 1.19,
+      "monetary_mean": 246.26
+    }
+  ],
+  "library_versions": {
+    "python": "3.12.5",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  }
+}

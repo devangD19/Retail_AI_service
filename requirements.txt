@@ -1,0 +1,27 @@
+# ---------------------------------------------------------------------------
+# Intelligent Retail Customer Experience & Analytics Platform
+# Install with:  pip install -r requirements.txt
+# Only the dependencies needed for the planned project scope are listed.
+# ---------------------------------------------------------------------------
+
+# Core data handling
+pandas>=2.0
+numpy>=1.24
+openpyxl>=3.1        # reading the raw Online Retail II .xlsx workbook
+
+# Visualisation
+matplotlib>=3.7
+seaborn>=0.12
+
+# Machine learning (churn, segmentation, forecasting)
+scikit-learn>=1.3
+
+# Model persistence
+joblib>=1.3
+
+# Dashboard / interactive app
+streamlit>=1.30
+
+# Notebook environment
+jupyter>=1.0
+notebook>=7.0

@@ -1,0 +1,117 @@
+{
+  "created_at_utc": "2026-11-30T08:08:23+00:00",
+  "method": "supervised regression on engineered time features (not ARIMA/ETS)",
+  "granularity": "weekly (weeks ending Sunday, complete weeks only)",
+  "granularity_evidence": {
+    "daily_rows": 739,
+    "daily_zero_days": 135,
+    "monthly_rows": 25,
+    "weekly_rows": 104,
+    "weekly_start": "2009-12-13",
+    "weekly_end": "2011-12-04",
+    "weekly_zero_weeks": [
+      "2010-01-03",
+      "2011-01-02"
+    ],
+    "weekly_mean": 181741.11115384617,
+    "weekly_median": 163554.515,
+    "weekly_min": 0.0,
+    "weekly_max": 373178.36
+  },
+  "target": "revenue",
+  "features": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_4",
+    "rolling_mean_4",
+    "rolling_mean_12",
+    "trend",
+    "week_sin",
+    "week_cos",
+    "week_of_year"
+  ],
+  "feature_lags": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "split": {
+    "train_weeks": 72,
+    "test_weeks": 20,
+    "train_start": "2010-03-07",
+    "train_end": "2011-07-17",
+    "test_start": "2011-07-24",
+    "test_end": "2011-12-04",
+    "shuffled": false
+  },
+  "models": {
+    "linear_regression": {
+      "features": 10,
+      "scaling": "StandardScaler"
+    },
+    "random_forest": {
+      "best_params": {
+        "model__max_depth": 4,
+        "model__max_features": 0.6,
+        "model__min_samples_leaf": 1
+      },
+      "cv_splits": 4,
+      "cv_rmse": 56371.29708671427
+    }
+  },
+  "selected_model": "Random Forest",
+  "metrics": {
+    "Naive (last week)": {
+      "rmse": 57370.92762710348,
+      "mae": 43910.404500000004,
+      "mape": 17.74031544871559,
+      "n_obs": 20,
+      "n_excluded_zero_actuals": 0,
+      "bias": -8837.6505
+    },
+    "Seasonal naive (52 weeks)": {
+      "rmse": 46105.30676471208,
+      "mae": 35380.49650000001,
+      "mape": 15.619788556571269,
+      "n_obs": 20,
+      "n_excluded_zero_actuals": 0,
+      "bias": -14385.581500000004
+    },
+    "Linear Regression": {
+      "rmse": 56060.87759136331,
+      "mae": 43575.06725077138,
+      "mape": 17.513366946734255,
+      "n_obs": 20,
+      "n_excluded_zero_actuals": 0,
+      "bias": -12646.985859018534
+    },
+    "Random Forest": {
+      "rmse": 50121.92994588056,
+      "mae": 40672.93379763454,
+      "mape": 16.06536907694483,
+      "n_obs": 20,
+      "n_excluded_zero_actuals": 0,
+      "bias": -28393.100187926604
+    }
+  },
+  "selected_test_residual_interval": {
+    "lower": -27950.829635842394,
+    "upper": 74259.92572878831
+  },
+  "forecast": {
+    "horizon_weeks": 8,
+    "method": "recursive one-week-ahead predictions",
+    "start": "2011-12-11",
+    "end": "2012-01-29",
+    "refit_on_all_labelled_weeks": true
+  },
+  "random_state": 42,
+  "library_versions": {
+    "python": "3.12.5",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  }
+}

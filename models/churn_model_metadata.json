@@ -1,0 +1,138 @@
+{
+  "created_at_utc": "2026-11-30T06:39:28+00:00",
+  "selected_model": "random_forest",
+  "selected_model_label": "Random Forest",
+  "selection_rule": "highest held-out F1, ROC-AUC as tie-break",
+  "decision_threshold": 0.5,
+  "target": "churned",
+  "label_definition": {
+    "cutoff": "2011-09-09T23:59:59",
+    "label_window_days": 90,
+    "label_window_end": "2011-12-08T23:59:59",
+    "min_orders": 1
+  },
+  "label_summary": {
+    "n_customers": 5281,
+    "n_churned": 2991,
+    "n_retained": 2290,
+    "churn_rate": 0.5663700056807423,
+    "feature_window_start": "2009-12-01T07:45:00",
+    "feature_window_end": "2011-09-09T23:59:59",
+    "label_window_start": "2011-09-09T23:59:59",
+    "label_window_end": "2011-12-08T23:59:59"
+  },
+  "features": {
+    "numeric": [
+      "recency_days",
+      "customer_age_days",
+      "frequency",
+      "monetary",
+      "total_units",
+      "n_distinct_products",
+      "avg_order_value",
+      "avg_days_between_orders",
+      "orders_last_90d",
+      "monetary_last_90d"
+    ],
+    "categorical": [
+      "country"
+    ],
+    "all": [
+      "recency_days",
+      "customer_age_days",
+      "frequency",
+      "monetary",
+      "total_units",
+      "n_distinct_products",
+      "avg_order_value",
+      "avg_days_between_orders",
+      "orders_last_90d",
+      "monetary_last_90d",
+      "country"
+    ],
+    "log1p_transformed": [
+      "monetary",
+      "total_units",
+      "avg_order_value",
+      "monetary_last_90d"
+    ]
+  },
+  "preprocessing": {
+    "numeric": "median imputation -> log1p on skewed columns -> standardisation",
+    "categorical": "most-frequent imputation -> one-hot (min_frequency=20, unknown ignored)",
+    "fitted_on": "training split only"
+  },
+  "class_weight": "balanced",
+  "test_size": 0.2,
+  "random_state": 42,
+  "best_params": {
+    "logistic_regression": {
+      "model__C": 0.01
+    },
+    "random_forest": {
+      "model__max_depth": 10,
+      "model__min_samples_leaf": 5
+    }
+  },
+  "cv_mean_f1": {
+    "logistic_regression": 0.7590304693709824,
+    "random_forest": 0.766648806495815
+  },
+  "test_metrics": {
+    "logistic_regression": {
+      "threshold": 0.5,
+      "accuracy": 0.7360454115421002,
+      "precision": 0.761437908496732,
+      "recall": 0.7779632721202003,
+      "f1": 0.7696118909991743,
+      "roc_auc": 0.7966734951265209,
+      "average_precision": 0.8176518733945839,
+      "confusion_matrix": [
+        [
+          312,
+          146
+        ],
+        [
+          133,
+          466
+        ]
+      ],
+      "true_negatives": 312,
+      "false_positives": 146,
+      "false_negatives": 133,
+      "true_positives": 466,
+      "n_test": 1057
+    },
+    "random_forest": {
+      "threshold": 0.5,
+      "accuracy": 0.7473982970671712,
+      "precision": 0.7618296529968455,
+      "recall": 0.8063439065108514,
+      "f1": 0.7834549878345499,
+      "roc_auc": 0.8063439065108514,
+      "average_precision": 0.8170807837661822,
+      "confusion_matrix": [
+        [
+          307,
+          151
+        ],
+        [
+          116,
+          483
+        ]
+      ],
+      "true_negatives": 307,
+      "false_positives": 151,
+      "false_negatives": 116,
+      "true_positives": 483,
+      "n_test": 1057
+    }
+  },
+  "library_versions": {
+    "python": "3.12.5",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "dataset": "Online Retail II",
+  "source": "UCI Machine Learning Repository, dataset 502 (donor: Daqing Chen)",
+  "doi": "10.24432/C5CG6D",
+  "license": "CC BY 4.0",
+  "download_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "prepared_at_utc": "2026-11-30T05:14:19+00:00",
+  "reference_date": "2011-12-09",
+  "raw_sha256_zip": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "raw_rows": 1067371,
+  "clean_rows": 1007912,
+  "customers": 5878,
+  "cleaning_log": [
+    {
+      "step": "Remove exact duplicate rows",
+      "rows_before": 1067371,
+      "rows_after": 1033036,
+      "removed": 34335
+    },
+    {
+      "step": "Parse InvoiceDate as datetime",
+      "rows_before": 1033036,
+      "rows_after": 1033036,
+      "removed": 0
+    },
+    {
+      "step": "Drop cancellations (C...) and adjustments (A...)",
+      "rows_before": 1033036,
+      "rows_after": 1013926,
+      "removed": 19110
+    },
+    {
+      "step": "Keep quantity > 0",
+      "rows_before": 1013926,
+      "rows_after": 1010533,
+      "removed": 3393
+    },
+    {
+      "step": "Keep unit_price > 0",
+      "rows_before": 1010533,
+      "rows_after": 1007912,
+      "removed": 2621
+    }
+  ],
+  "outputs": {
+    "transactions_clean.csv.gz": {
+      "rows": 1007912,
+      "columns": 10
+    },
+    "customer_rfm.csv": {
+      "rows": 5878,
+      "columns": 12
+    },
+    "daily_sales.csv": {
+      "rows": 739,
+      "columns": 6
+    },
+    "monthly_sales.csv": {
+      "rows": 25,
+      "columns": 5
+    }
+  }
+}
